@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RealOwner</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>RealOwner</h1>
+      <p>Verify an Item's Status • Secure Your Valuables • Protect Your Company Assets</p>
+      <nav class="tabs">
+        <button data-tab="verify">Verify Item</button>
+        <button data-tab="secure">Secure Your Valuables</button>
+        <button data-tab="protect">Protect Company Assets</button>
+        <button data-tab="account">Account</button>
+        <button data-tab="contact">Send us a mail</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="verify" class="tab active">
+        <h2>Verify an Item's Status</h2>
+        <form id="verify-form" class="card">
+          <label>Item Type
+            <select name="type" required>
+              <option value="car">Car</option>
+              <option value="phone">Phone</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label><span id="verify-serial-label">Serial Number</span>
+            <input id="verify-serial-input" name="serialNumber" required />
+          </label>
+          <label>Your Email
+            <input type="email" name="email" required />
+          </label>
+          <label>Payment Method
+            <select name="paymentMethod">
+              <option value="card">Card (demo)</option>
+              <option value="bank_transfer">Bank Transfer</option>
+            </select>
+          </label>
+          <div id="verify-price" class="price-hint"></div>
+          <button type="submit">Pay & Verify</button>
+          <div id="verify-result" class="result"></div>
+        </form>
+      </section>
+
+      <section id="secure" class="tab">
+        <h2>Secure Your Valuables with RealOwner</h2>
+        <p>Register your items to prove ownership and deter theft.</p>
+        <form id="register-item-form" class="card">
+          <label>Item Type
+            <select name="type" required>
+              <option value="car">Car</option>
+              <option value="phone">Phone</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+          <label><span id="register-serial-label">Serial Number</span>
+            <input id="register-serial-input" name="serialNumber" required />
+          </label>
+          <label>Title
+            <input name="title" placeholder="e.g., 2015 Toyota Camry" />
+          </label>
+          <label>Description
+            <textarea name="description" placeholder="Optional notes"></textarea>
+          </label>
+          <label>Payment Method
+            <select name="paymentMethod">
+              <option value="card">Card (demo)</option>
+              <option value="bank_transfer">Bank Transfer</option>
+            </select>
+          </label>
+          <div id="register-price" class="price-hint"></div>
+          <button type="submit">Pay & Register</button>
+          <div id="register-item-result" class="result"></div>
+        </form>
+      </section>
+
+      <section id="protect" class="tab">
+        <h2>Protect Your Company Assets</h2>
+        <p>Maintain a registry of company-owned devices and vehicles for transparent audits.</p>
+      </section>
+
+      <section id="account" class="tab">
+        <h2>Account</h2>
+        <div class="grid-2">
+          <form id="signup-form" class="card">
+            <h3>Sign Up</h3>
+            <label>Name
+              <input name="name" required />
+            </label>
+            <label>Email
+              <input type="email" name="email" required />
+            </label>
+            <label>Password
+              <input type="password" name="password" required />
+            </label>
+            <button type="submit">Create Account</button>
+            <div id="signup-result" class="result"></div>
+          </form>
+          <form id="signin-form" class="card">
+            <h3>Sign In</h3>
+            <label>Email
+              <input type="email" name="email" required />
+            </label>
+            <label>Password
+              <input type="password" name="password" required />
+            </label>
+            <button type="submit">Sign In</button>
+            <div id="signin-result" class="result"></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="contact" class="tab">
+        <h2>Send us a mail</h2>
+        <p>You can pay by bank transfer and send receipt details below.</p>
+        <form id="contact-form" class="card">
+          <label>Your Name
+            <input name="name" required />
+          </label>
+          <label>Your Email
+            <input type="email" name="email" required />
+          </label>
+          <label>Subject
+            <input name="subject" placeholder="Bank transfer receipt / Request" />
+          </label>
+          <label>Message
+            <textarea name="message" required placeholder="Include transfer reference, amount, and purpose."></textarea>
+          </label>
+          <button type="submit">Send Mail</button>
+          <div id="contact-result" class="result"></div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <small>© <span id="year"></span> RealOwner</small>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
